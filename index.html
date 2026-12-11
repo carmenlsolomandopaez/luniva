@@ -388,7 +388,185 @@ setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 if(read('dark',false))document.body.classList.add('dark');
 show('inicio');
-</script>
+<script>
+const motor = window.LunivaAventuras;
+const mostrarOriginal = show;
+
+show = function(page) {
+  if (page !== 'planes') {
+    mostrarOriginal(page);
+    return;
+  }
+  window.scrollTo(0,0);
+  content.innerHTML = `
+    <h2>🌈 Mis aventuras</h2>
+    <p>Los grandes recuerdos empiezan con un sueño.</p>
+    <div class="panel">
+      <label>Nombre de la aventura</label>
+      <input id="avTitulo" placeholder="Nuestra próxima aventura">
+      <label>Destino</label>
+      <input id="avDestino" placeholder="¿Dónde vamos?">
+      <label>Fecha</label>
+      <input id="avFecha" type="date">
+      <label>Presupuesto (€)</label>
+      <input id="avPresupuesto" type="number" min="0">
+      <button class="primary" onclick="crearAventura()">
+        ✨ Crear aventura
+      </button>
+    </div>
+    ${motor.obtener().map(a => `
+      <div class="panel">
+        <h3>${safe(a.titulo)}</h3>
+        <p>📍 ${safe(a.destino)}</p>
+        <p>📅 ${safe(a.fecha)}</p>
+        <p>${a.estado === 'vivida' ? '❤️ Vivida' : '🌟 Pendiente'}</p>
+        <button class="primary" onclick="abrirAventura('${a.id}')">
+          Ver aventura
+        </button>
+      </div>
+    `).join('')}
+  `;
+};
+
+function crearAventura() {
+  const titulo = document.getElementById('avTitulo').value.trim();
+  if (!titulo) {
+    alert('Escribe un nombre para tu aventura');
+    return;
+  }
+  const a = motor.crear(
+    titulo,
+    document.getElementById('avDestino').value,
+    document.getElementById('avFecha').value,
+    document.getElementById('avPresupuesto').value
+  );
+  abrirAventura(a.id);
+}
+
+function abrirAventura(id) {
+  const a = motor.obtener().find(x => x.id === id);
+  if (!a) return show('planes');
+  const r = motor.resumen(id);
+  window.scrollTo(0,0);
+  content.innerHTML = `
+    <button class="primary" onclick="show('planes')">
+      ← Mis aventuras
+    </button>
+    <div class="hero">
+      <h2>${safe(a.titulo)}</h2>
+      <p>📍 ${safe(a.destino)}</p>
+      <p>📅 ${safe(a.fecha)}</p>
+      <p>${a.estado === 'vivida' ? '❤️ Aventura vivida' : '✨ Próxima aventura'}</p>
+    </div>
+
+    <div class="panel">
+      <h3>🐷 Hucha de la aventura</h3>
+      <p>Presupuesto: ${r.presupuesto.toFixed(2)} €</p>
+      <h2>${r.ahorro.toFixed(2)} € ahorrados</h2>
+      <progress style="width:100%;accent-color:#24C9C3"
+        value="${r.progreso}" max="100"></progress>
+      <p>${r.progreso}% conseguido</p>
+      <p>Faltan ${r.faltaAhorrar.toFixed(2)} €</p>
+      <input id="avAhorro" type="number" min="0"
+        placeholder="Cantidad que quieres ahorrar">
+      <button class="primary" onclick="sumarAhorro('${id}')">
+        ＋ Añadir ahorro
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>🗺️ Nuestro itinerario</h3>
+      ${a.actividades.map(t => `
+        <div style="display:flex;align-items:center;gap:10px">
+          <input type="checkbox" style="width:auto"
+            ${t.completada ? 'checked' : ''}
+            onchange="motor.completarActividad('${id}','${t.id}');abrirAventura('${id}')">
+          <span>${safe(t.nombre)} · ${t.coste.toFixed(2)} €</span>
+        </div>
+      `).join('')}
+      <input id="avActividad" placeholder="Nueva actividad">
+      <input id="avCoste" type="number" min="0"
+        placeholder="Coste previsto (€)">
+      <button class="primary" onclick="sumarActividad('${id}')">
+        ＋ Añadir actividad
+      </button>
+    </div>
+
+    <div class="panel">
+      <h3>💳 Control de gastos</h3>
+      <p>Gastado: ${r.gastado.toFixed(2)} €</p>
+      <p>Presupuesto restante: ${r.restante.toFixed(2)} €</p>
+      ${a.gastos.map(g => `
+        <p>${safe(g.concepto)}: ${g.cantidad.toFixed(2)} €</p>
+      `).join('')}
+      <input id="avConcepto" placeholder="Concepto del gasto">
+      <input id="avGasto" type="number" min="0"
+        placeholder="Importe (€)">
+      <button class="primary" onclick="sumarGasto('${id}')">
+        ＋ Registrar gasto
+      </button>
+    </div>
+
+    <button class="primary" style="background:#FFD45C"
+      onclick="motor.finalizar('${id}');abrirAventura('${id}')">
+      ❤️ Marcar como aventura vivida
+    </button>
+
+    <button class="primary" style="background:#FFD9D1"
+      onclick="if(confirm('¿Eliminar esta aventura?')){
+        motor.eliminar('${id}');show('planes')
+      }">
+      🗑️ Eliminar aventura
+    </button>
+  `;
+}
+
+function sumarAhorro(id) {
+  const cantidad = Number(document.getElementById('avAhorro').value);
+  if (!Number.isFinite(cantidad) || cantidad <= 0) {
+    return alert('Introduce una cantidad válida');
+  }
+  motor.ahorrar(id,cantidad);
+  abrirAventura(id);
+}
+
+function sumarActividad(id) {
+  const nombre = document.getElementById('avActividad').value.trim();
+  if (!nombre) return alert('Escribe una actividad');
+  motor.actividad(id,nombre,
+    document.getElementById('avCoste').value);
+  abrirAventura(id);
+}
+
+function sumarGasto(id) {
+  const concepto = document.getElementById('avConcepto').value.trim();
+  const cantidad = Number(document.getElementById('avGasto').value);
+  if (!concepto || !Number.isFinite(cantidad) || cantidad <= 0) {
+    return alert('Introduce un concepto y un importe válido');
+  }
+  motor.gasto(id,concepto,cantidad);
+  abrirAventura(id);
+}
+
+const exportarOriginal = exportData;
+exportData = function() {
+  const data = {};
+  Object.keys(sections).forEach(key => data[key] = read(key,[]));
+  data.ahorro = read('amount',0);
+  data.objetivo = read('goal',0);
+  data.nombre = read('name','');
+  data.aventuras = motor.obtener();
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(data,null,2)],{type:'application/json'})
+  );
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = 'luniva-recuerdos.json';
+  enlace.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+          </script>
+  
 </body>
   </html>
   
