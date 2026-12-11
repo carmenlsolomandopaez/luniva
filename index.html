@@ -217,7 +217,9 @@ const motor=window.LunivaAventuras;
 function read(key,fallback){
 try{
 return JSON.parse(localStorage.getItem('luniva_'+key))??fallback;
-}catch(e){return fallback}
+}catch(e){
+return fallback;
+}
 }
 
 function save(key,value){
@@ -251,10 +253,15 @@ circulo:['👨‍👩‍👧‍👦','Mi círculo','Las personas con quienes com
 
 function tile(key){
 const s=sections[key];
-return `<button class="tile" style="background:${s[3]}" onclick="show('${key}')"><span class="emoji">${s[0]}</span>${s[1]}</button>`;
+return `
+<button class="tile" style="background:${s[3]}" onclick="show('${key}')">
+<span class="emoji">${s[0]}</span>
+${s[1]}
+</button>`;
 }
 
 function show(page){
+
 window.scrollTo(0,0);
 
 if(page==='inicio'){
@@ -265,7 +272,11 @@ content.innerHTML=`
 <p>Juntos creamos recuerdos infinitos.</p>
 <p>Sueña · Descubre · Planifica<br>Ahorra · Vive · Recuerda</p>
 </div>
-<button class="primary" onclick="show('planes')">＋ Crear una aventura</button>
+
+<button class="primary" onclick="show('planes')">
+＋ Crear una aventura
+</button>
+
 <div class="grid">
 ${Object.keys(sections).map(tile).join('')}
 </div>`;
@@ -280,27 +291,39 @@ return;
 if(page==='ajustes'){
 content.innerHTML=`
 <h2>⚙️ Ajustes</h2>
+
 <div class="panel">
 <label>Mi nombre</label>
 <input id="name" placeholder="Tu nombre">
-<button class="primary" onclick="if(save('name',document.getElementById('name').value))alert('Nombre guardado')">Guardar perfil</button>
+<button class="primary" onclick="if(save('name',document.getElementById('name').value))alert('Nombre guardado')">
+Guardar perfil
+</button>
 </div>
+
 <div class="panel">
 <h3>🎨 Personalización</h3>
-<button class="primary" onclick="toggleTheme()">Cambiar modo claro / oscuro</button>
+<button class="primary" onclick="toggleTheme()">
+Cambiar modo claro / oscuro
+</button>
 </div>
+
 <div class="panel">
 <h3>🔒 Privacidad y seguridad</h3>
 <p>Esta versión guarda tus anotaciones y aventuras en este navegador. Todavía no dispone de cuentas privadas ni sincronización.</p>
 </div>
+
 <div class="panel">
 <h3>📦 Mis datos</h3>
-<button class="primary" onclick="exportData()">Exportar mis anotaciones y aventuras</button>
+<button class="primary" onclick="exportData()">
+Exportar mis anotaciones y aventuras
+</button>
 </div>
+
 <div class="panel">
 <h3>💛 Acerca de LUNIVA</h3>
 <p>Versión 1.2 · Juntos creamos recuerdos infinitos.</p>
 </div>`;
+
 document.getElementById('name').value=read('name','');
 return;
 }
@@ -309,42 +332,65 @@ const s=sections[page];
 if(!s)return;
 
 if(page==='hucha'){
+
 const goal=read('goal',0);
 const amount=read('amount',0);
 const percent=goal>0?Math.min(100,Math.round(amount/goal*100)):0;
+
 content.innerHTML=`
 <h2>🐷 Mi hucha</h2>
 <p>Ahorra para tu próxima aventura.</p>
+
 <div class="panel">
 <h2>${amount.toFixed(2)} €</h2>
 <p>Objetivo: ${goal.toFixed(2)} €</p>
+
 <progress value="${percent}" max="100"></progress>
+
 <p>${percent}% conseguido</p>
+
 <label>Objetivo de ahorro (€)</label>
 <input id="goal" type="number" min="0" step="0.01" value="${goal}">
+
 <label>Total ahorrado (€)</label>
 <input id="amount" type="number" min="0" step="0.01" value="${amount}">
-<button class="primary" onclick="saveHucha()">Guardar ahorro</button>
+
+<button class="primary" onclick="saveHucha()">
+Guardar ahorro
+</button>
 </div>`;
+
 return;
 }
 
 const items=read(page,[]);
+
 content.innerHTML=`
 <h2>${s[0]} ${s[1]}</h2>
 <p>${s[2]}</p>
+
 <div class="panel">
 <label>${page==='circulo'?'Nombre de la persona':'Nombre o título'}</label>
 <input id="entry" placeholder="Escribe aquí...">
+
 ${page==='rutas'?`
 <label>Distancia (km)</label>
 <input id="distance" type="number" min="0" step="0.1">
 <label>Dificultad</label>
-<select id="difficulty"><option>Fácil</option><option>Moderada</option><option>Difícil</option></select>`:''}
+<select id="difficulty">
+<option>Fácil</option>
+<option>Moderada</option>
+<option>Difícil</option>
+</select>`:''}
+
 <label>Notas</label>
 <textarea id="notes" placeholder="Añade detalles..."></textarea>
-<button class="primary" onclick="addEntry('${page}')">＋ Guardar</button>
+
+<button class="primary" onclick="addEntry('${page}')">
+＋ Guardar
+</button>
 </div>
+
 ${items.length?items.map((item,i)=>`
 <div class="panel">
 <strong>${safe(item.title)}</strong>
@@ -352,48 +398,67 @@ ${items.length?items.map((item,i)=>`
 <small>${safe(item.date)}</small>
 <button style="float:right;background:none" onclick="removeEntry('${page}',${i})" aria-label="Eliminar">🗑️</button>
 </div>`).join(''):'<p>Todavía no hay anotaciones.</p>'}
-<button class="primary" onclick="show('inicio')">Volver al inicio</button>`;
+
+<button class="primary" onclick="show('inicio')">
+Volver al inicio
+</button>`;
 }
 
 function addEntry(page){
+
 const title=document.getElementById('entry').value.trim();
 let notes=document.getElementById('notes').value;
+
 if(!title){
 alert('Escribe un nombre o título');
 return;
 }
+
 if(page==='rutas'){
 const distance=document.getElementById('distance').value;
 const difficulty=document.getElementById('difficulty').value;
 notes=(distance?distance+' km · ':'')+difficulty+' · '+notes;
 }
+
 const items=read(page,[]);
+
 items.unshift({
 title,
 notes,
 date:new Date().toLocaleDateString('es-ES')
 });
+
 if(save(page,items))show(page);
 }
 
 function removeEntry(page,index){
+
 if(!confirm('¿Eliminar esta anotación?'))return;
+
 const items=read(page,[]);
 items.splice(index,1);
+
 if(save(page,items))show(page);
 }
 
 function saveHucha(){
-const goal=Math.max(0,Number(document.getElementById('goal').value)||0);
-const amount=Math.max(0,Number(document.getElementById('amount').value)||0);
-if(!Number.isFinite(goal)||!Number.isFinite(amount)){
+
+const goal=Number(document.getElementById('goal').value);
+const amount=Number(document.getElementById('amount').value);
+
+if(!Number.isFinite(goal)||!Number.isFinite(amount)||goal<0||amount<0){
 return alert('Introduce cantidades válidas');
 }
-if(save('goal',goal)&&save('amount',amount))show('hucha');
+
+if(save('goal',goal)&&save('amount',amount)){
+show('hucha');
+}
 }
 
 function toggleTheme(){
+
 document.body.classList.toggle('dark');
+
 save('dark',document.body.classList.contains('dark'));
 }
 
@@ -404,22 +469,39 @@ content.innerHTML=`
 <div class="panel">
 <h2>📅 Mis aventuras</h2>
 <p>No se ha podido cargar el planificador. Comprueba el archivo aventuras.js.</p>
+<button class="primary" onclick="show('inicio')">
+Volver al inicio
+</button>
+</div>`;
+return;
+}
+
+let aventuras;
+
+try{
+aventuras=motor.obtener();
+}catch(e){
+content.innerHTML=`
+<div class="panel">
+<p>No se han podido cargar las aventuras guardadas.</p>
 <button class="primary" onclick="show('inicio')">Volver al inicio</button>
 </div>`;
 return;
 }
 
-const aventuras=motor.obtener();
 const anteriores=read('planes',[]);
 
 content.innerHTML=`
+
 <div class="hero">
 <h2>🌈 Mis aventuras</h2>
 <p>Los grandes recuerdos empiezan con un sueño.</p>
 </div>
 
 <div class="panel">
+
 <h3>✨ Crea tu próxima aventura</h3>
+
 <label>Nombre de la aventura</label>
 <input id="avTitulo" placeholder="Nuestra próxima aventura">
 
@@ -435,22 +517,32 @@ content.innerHTML=`
 <button class="primary" onclick="crearAventura()">
 ✨ Crear aventura
 </button>
+
 </div>
 
 <h3>🧳 Nuestras aventuras</h3>
 
 ${aventuras.length?aventuras.map(a=>`
 <div class="panel">
+
 <h3>${safe(a.titulo)}</h3>
+
 <p>📍 ${safe(a.destino||'Destino por decidir')}</p>
+
 <p>📅 ${safe(a.fecha||'Fecha por decidir')}</p>
+
 <p>${a.estado==='vivida'?'❤️ Vivida':'🌟 Pendiente'}</p>
+
 <p>Presupuesto: ${a.presupuesto.toFixed(2)} €</p>
+
 <p>Ahorrado: ${a.ahorro.toFixed(2)} €</p>
+
 <progress value="${motor.resumen(a.id).progreso}" max="100"></progress>
+
 <button class="primary" onclick="abrirAventura('${a.id}')">
 Ver aventura
 </button>
+
 </div>
 `).join(''):'<p>Todavía no has creado ninguna aventura. ¡Empieza a soñar!</p>'}
 
@@ -464,7 +556,10 @@ ${anteriores.map((item,i)=>`
 <button style="float:right;background:none" onclick="removeEntry('planes',${i})" aria-label="Eliminar">🗑️</button>
 </div>`).join('')}`:''}
 
-<button class="primary" onclick="show('inicio')">Volver al inicio</button>
+<button class="primary" onclick="show('inicio')">
+Volver al inicio
+</button>
+
 `;
 }
 
@@ -496,9 +591,11 @@ alert('No se ha podido guardar la aventura.');
 function abrirAventura(id){
 
 const a=motor.obtener().find(x=>x.id===id);
+
 if(!a)return show('planes');
 
 const r=motor.resumen(id);
+
 window.scrollTo(0,0);
 
 content.innerHTML=`
@@ -508,61 +605,83 @@ content.innerHTML=`
 </button>
 
 <div class="hero" style="margin-top:15px">
+
 <h2>${safe(a.titulo)}</h2>
+
 <p>📍 ${safe(a.destino||'Destino por decidir')}</p>
+
 <p>📅 ${safe(a.fecha||'Fecha por decidir')}</p>
+
 <p>${a.estado==='vivida'?'❤️ Aventura vivida':'✨ Próxima aventura'}</p>
+
 </div>
 
 <div class="panel">
+
 <h3>🐷 Hucha de la aventura</h3>
+
 <p>Presupuesto: ${r.presupuesto.toFixed(2)} €</p>
+
 <h2>${r.ahorro.toFixed(2)} € ahorrados</h2>
 
 <progress value="${r.progreso}" max="100"></progress>
 
 <p>${r.progreso}% conseguido</p>
+
 <p>Faltan ${r.faltaAhorrar.toFixed(2)} €</p>
 
 <label>Añadir ahorro</label>
+
 <input id="avAhorro" type="number" min="0" step="0.01" placeholder="Cantidad que quieres ahorrar">
 
 <button class="primary" onclick="sumarAhorro('${id}')">
 ＋ Añadir ahorro
 </button>
+
 </div>
 
 <div class="panel">
+
 <h3>🗺️ Nuestro itinerario</h3>
 
 <p>${a.actividades.filter(t=>t.completada).length} de ${a.actividades.length} actividades completadas</p>
 
 ${a.actividades.map(t=>`
 <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+
 <input type="checkbox" aria-label="Completar actividad" style="width:auto;margin:0"
 ${t.completada?'checked':''}
 onchange="cambiarActividad('${id}','${t.id}')">
+
 <span style="${t.completada?'text-decoration:line-through':''}">
 ${safe(t.nombre)} · ${t.coste.toFixed(2)} €
 </span>
+
 </div>
 `).join('')}
 
 <label>Nueva actividad</label>
+
 <input id="avActividad" placeholder="¿Qué queremos hacer?">
 
 <label>Coste previsto (€)</label>
+
 <input id="avCoste" type="number" min="0" step="0.01" placeholder="0">
 
 <button class="primary" onclick="sumarActividad('${id}')">
 ＋ Añadir actividad
 </button>
+
 </div>
 
 <div class="panel">
+
 <h3>💳 Control de gastos</h3>
+
 <p>Presupuesto: ${r.presupuesto.toFixed(2)} €</p>
+
 <h2>${r.gastado.toFixed(2)} € gastados</h2>
+
 <p>Presupuesto restante: ${r.restante.toFixed(2)} €</p>
 
 ${r.restante<0?'<p style="color:#E85D55;font-weight:bold">⚠️ Has superado el presupuesto.</p>':''}
@@ -572,35 +691,52 @@ ${a.gastos.map(g=>`
 `).join('')}
 
 <label>Concepto del gasto</label>
+
 <input id="avConcepto" placeholder="Comida, alojamiento, transporte...">
 
 <label>Importe (€)</label>
+
 <input id="avGasto" type="number" min="0" step="0.01" placeholder="0">
 
 <button class="primary" onclick="sumarGasto('${id}')">
 ＋ Registrar gasto
 </button>
+
 </div>
 
 ${a.estado!=='vivida'?`
+
 <button class="primary" style="background:#FFD45C"
 onclick="finalizarAventura('${id}')">
 ❤️ Marcar como aventura vivida
-</button>`:`
+</button>
+
+`:`
+
 <div class="hero">
+
 <h3>🎉 ¡Una aventura más vivida!</h3>
+
 <p>Los momentos pasan, los recuerdos permanecen.</p>
-<button class="primary" onclick="show('recuerdos')">❤️ Ir a mis recuerdos</button>
-</div>`}
+
+<button class="primary" onclick="show('recuerdos')">
+❤️ Ir a mis recuerdos
+</button>
+
+</div>
+
+`}
 
 <button class="primary" style="background:#FFD9D1"
 onclick="eliminarAventura('${id}')">
 🗑️ Eliminar aventura
 </button>
+
 `;
 }
 
 function sumarAhorro(id){
+
 const cantidad=Number(document.getElementById('avAhorro').value);
 
 if(!Number.isFinite(cantidad)||cantidad<=0){
@@ -616,10 +752,14 @@ alert('No se ha podido guardar el ahorro.');
 }
 
 function sumarActividad(id){
+
 const nombre=document.getElementById('avActividad').value.trim();
+
 const coste=Number(document.getElementById('avCoste').value);
 
-if(!nombre)return alert('Escribe una actividad');
+if(!nombre){
+return alert('Escribe una actividad');
+}
 
 if(!Number.isFinite(coste)||coste<0){
 return alert('Introduce un coste válido');
@@ -634,6 +774,7 @@ alert('No se ha podido guardar la actividad.');
 }
 
 function cambiarActividad(id,actividadId){
+
 try{
 motor.completarActividad(id,actividadId);
 abrirAventura(id);
@@ -643,7 +784,9 @@ alert('No se ha podido actualizar la actividad.');
 }
 
 function sumarGasto(id){
+
 const concepto=document.getElementById('avConcepto').value.trim();
+
 const cantidad=Number(document.getElementById('avGasto').value);
 
 if(!concepto||!Number.isFinite(cantidad)||cantidad<=0){
@@ -659,6 +802,7 @@ alert('No se ha podido guardar el gasto.');
 }
 
 function finalizarAventura(id){
+
 if(!confirm('¿Marcar esta aventura como vivida?'))return;
 
 try{
@@ -670,6 +814,7 @@ alert('No se ha podido actualizar la aventura.');
 }
 
 function eliminarAventura(id){
+
 if(!confirm('¿Eliminar esta aventura y todos sus datos?'))return;
 
 try{
@@ -681,7 +826,9 @@ alert('No se ha podido eliminar la aventura.');
 }
 
 function exportData(){
+
 try{
+
 const data={};
 
 Object.keys(sections).forEach(key=>{
@@ -700,6 +847,7 @@ type:'application/json'
 );
 
 const enlace=document.createElement('a');
+
 enlace.href=url;
 enlace.download='luniva-recuerdos.json';
 enlace.click();
@@ -719,5 +867,4 @@ show('inicio');
 
 </script>
 </body>
-  </html>
-  
+</html>
