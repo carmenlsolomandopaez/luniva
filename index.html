@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FF776D">
+<title>LUNIVA</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#FFF8EF;
+color:#34445B;
+}
+header{
+background:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+h1{letter-spacing:5px;margin:0}
+main{max-width:600px;margin:auto;padding:20px 16px 100px}
+.hero{
+background:linear-gradient(135deg,#FFDFD3,#FFE5A3,#C9F5EF);
+padding:25px;
+border-radius:24px;
+text-align:center;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:20px;
+}
+.tile{
+border:0;
+border-radius:20px;
+padding:20px 10px;
+min-height:110px;
+color:#34445B;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+}
+.tile span{
+display:block;
+font-size:32px;
+margin-bottom:10px;
+}
+.coral{background:#FFDFD3}
+.sun{background:#FFE5A3}
+.aqua{background:#C9F5EF}
+.sky{background:#D9EAFF}
+.green{background:#D8EED1}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:15px 3px;
+box-shadow:0 -3px 15px #0001;
+}
+nav button,header button{
+background:none;
+border:0;
+color:#34445B;
+cursor:pointer;
+}
+nav span{display:block;font-size:23px}
+.primary{
+background:linear-gradient(100deg,#FF776D,#FFB74D);
+border:0;
+border-radius:25px;
+padding:15px;
+width:100%;
+font-weight:bold;
+color:#34445B;
+margin-top:15px;
+}
+.panel{
+background:white;
+padding:18px;
+border-radius:18px;
+margin:12px 0;
+}
+input{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:12px;
+margin:8px 0;
+font-size:16px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>LUNIVA <span style="color:#FFB74D">✦</span></h1>
+<button onclick="openSection('Configuración')">⚙️</button>
+</header>
+<main id="app"></main>
+<nav>
+<button onclick="home()"><span>🏠</span>Inicio</button>
+<button onclick="openSection('Descubre el mundo')"><span>🧭</span>Descubre</button>
+<button onclick="openSection('Mis planes')"><span>📅</span>Planes</button>
+<button onclick="openSection('Mis recuerdos')"><span>❤️</span>Recuerdos</button>
+<button onclick="openSection('Mi círculo')"><span>👨‍👩‍👧‍👦</span>Círculo</button>
+</nav>
+<script>
+const app=document.getElementById('app');
+const sections=[
+['🧭','Descubre el mundo','aqua'],
+['🥾','Rutas y naturaleza','green'],
+['📅','Mis planes','sky'],
+['🐷','Mi hucha','coral'],
+['✨','Mis sueños','sun'],
+['🕰️','Máquina del tiempo','coral'],
+['🎬','Mis películas','sky'],
+['📸','Nueva aventura','aqua'],
+['🌍','Nuestro mundo','green'],
+['❤️','Mi círculo','sun']
+];
+function home(){
+app.innerHTML=`
+<div class="hero">
+<div style="font-size:65px;color:#FF776D">∞</div>
+<h2>¡Hoy toca vivir! ☀️</h2>
+<p>Juntos creamos recuerdos infinitos.</p>
+<p>Sueña · Descubre · Planifica<br>Ahorra · Vive · Recuerda</p>
+</div>
+<div class="grid"></div>`;
+const grid=app.querySelector('.grid');
+sections.forEach(([icon,name,color])=>{
+const b=document.createElement('button');
+b.className='tile '+color;
+const s=document.createElement('span');
+s.textContent=icon;
+b.append(s,document.createTextNode(name));
+b.onclick=()=>openSection(name);
+grid.appendChild(b);
+});
+}
+function openSection(name){
+app.innerHTML='';
+const back=document.createElement('button');
+back.textContent='← Volver al inicio';
+back.className='primary';
+back.onclick=home;
+app.appendChild(back);
+const title=document.createElement('h2');
+title.textContent=name;
+app.appendChild(title);
+const panel=document.createElement('div');
+panel.className='panel';
+app.appendChild(panel);
+if(name==='Mis sueños'||name==='Mis planes'||name==='Nueva aventura'||name==='Mis recuerdos'){
+const input=document.createElement('input');
+input.placeholder='Escribe el nombre de tu experiencia';
+panel.appendChild(input);
+const list=document.createElement('div');
+const key='luniva:'+name;
+let items=[];
+try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+function draw(){
+list.replaceChildren();
+items.forEach((item,i)=>{
+const row=document.createElement('div');
+row.className='panel';
+row.textContent=item+' ';
+const del=document.createElement('button');
+del.textContent='Eliminar';
+del.onclick=()=>{
+items.splice(i,1);
+save();
+};
+row.appendChild(del);
+list.appendChild(row);
+});
+}
+function save(){
+try{localStorage.setItem(key,JSON.stringify(items))}
+catch(e){alert('No se pudo guardar en este navegador')}
+draw();
+}
+const add=document.createElement('button');
+add.className='primary';
+add.textContent='Guardar';
+add.onclick=()=>{
+if(input.value.trim()){
+items.push(input.value.trim());
+save();
+input.value='';
+}
+};
+panel.append(add,list);
+draw();
+}else if(name==='Mi hucha'){
+panel.innerHTML=`
+<label>Presupuesto total (€)</label>
+<input id="total" type="number" min="0">
+<label>Dinero ahorrado (€)</label>
+<input id="saved" type="number" min="0">
+<label>Meses disponibles</label>
+<input id="months" type="number" min="1" value="3">
+<button class="primary" onclick="calculate()">Calcular ahorro</button>
+<p id="result"></p>`;
+}else{
+panel.textContent='Estamos preparando esta sección para nuestra próxima versión de LUNIVA.';
+}
+}
+function calculate(){
+const t=Math.max(0,Number(document.getElementById('total').value)||0);
+const s=Math.max(0,Number(document.getElementById('saved').value)||0);
+const m=Math.max(1,Number(document.getElementById('months').value)||1);
+const left=Math.max(0,t-s);
+document.getElementById('result').textContent=
+'Te faltan '+left.toFixed(2)+' €. Ahorro mensual: '+(left/m).toFixed(2)+' €.';
+}
+home();
+</script>
+</body>
+  </html>
+  
