@@ -5,7 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FF776D">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>LUNIVA</title>
+<link rel="icon" type="image/png" href="file_00000000e71081f4a3e39c0747f3a6dd.png">
+<link rel="apple-touch-icon" href="file_00000000e71081f4a3e39c0747f3a6dd.png">
 <style>
 *{box-sizing:border-box}
 body{
@@ -16,213 +19,374 @@ color:#34445B;
 }
 header{
 background:white;
-padding:20px;
+padding:14px 20px;
 display:flex;
-justify-content:space-between;
 align-items:center;
+justify-content:space-between;
+box-shadow:0 3px 15px #0000000a;
 }
-h1{letter-spacing:5px;margin:0}
-main{max-width:600px;margin:auto;padding:20px 16px 100px}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+.brand img{
+width:48px;
+height:48px;
+border-radius:14px;
+}
+h1{
+font-size:23px;
+letter-spacing:3px;
+margin:0;
+}
+button{
+font:inherit;
+cursor:pointer;
+border:0;
+color:inherit;
+}
+main{
+max-width:650px;
+margin:auto;
+padding:18px 18px 110px;
+}
 .hero{
-background:linear-gradient(135deg,#FFDFD3,#FFE5A3,#C9F5EF);
-padding:25px;
-border-radius:24px;
 text-align:center;
+padding:24px 15px;
+border-radius:28px;
+background:linear-gradient(135deg,#FFDFD3,#FFE5A3,#C5F5EF);
 }
+.logo{
+width:190px;
+max-width:80%;
+border-radius:30px;
+box-shadow:0 8px 25px #34445B25;
+}
+h2{margin:18px 0 10px}
+p{line-height:1.5}
 .grid{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:12px;
+gap:13px;
 margin-top:20px;
 }
 .tile{
-border:0;
-border-radius:20px;
-padding:20px 10px;
-min-height:110px;
-color:#34445B;
-font-size:15px;
+padding:22px 10px;
+border-radius:22px;
+min-height:120px;
 font-weight:bold;
-cursor:pointer;
+box-shadow:0 4px 12px #00000008;
 }
-.tile span{
+.emoji{
 display:block;
-font-size:32px;
+font-size:34px;
 margin-bottom:10px;
 }
-.coral{background:#FFDFD3}
-.sun{background:#FFE5A3}
-.aqua{background:#C9F5EF}
-.sky{background:#D9EAFF}
-.green{background:#D8EED1}
+.tile:active{transform:scale(.96)}
+.primary{
+background:#FF776D;
+color:#26354A;
+padding:15px;
+border-radius:16px;
+width:100%;
+font-weight:bold;
+margin-top:12px;
+}
 nav{
 position:fixed;
 bottom:0;
 left:0;
-width:100%;
+right:0;
 background:white;
 display:flex;
 justify-content:space-around;
-padding:15px 3px;
-box-shadow:0 -3px 15px #0001;
+padding:12px 3px;
+padding-bottom:calc(12px + env(safe-area-inset-bottom));
+box-shadow:0 -4px 20px #00000010;
 }
-nav button,header button{
+nav button{
 background:none;
-border:0;
-color:#34445B;
-cursor:pointer;
+font-size:12px;
+flex:1;
 }
-nav span{display:block;font-size:23px}
-.primary{
-background:linear-gradient(100deg,#FF776D,#FFB74D);
-border:0;
-border-radius:25px;
-padding:15px;
-width:100%;
-font-weight:bold;
-color:#34445B;
-margin-top:15px;
+nav span{
+display:block;
+font-size:25px;
+margin-bottom:4px;
 }
 .panel{
 background:white;
-padding:18px;
-border-radius:18px;
-margin:12px 0;
+padding:20px;
+border-radius:22px;
+margin:15px 0;
 }
-input{
+input,textarea,select{
 width:100%;
-padding:12px;
-border:1px solid #ccc;
+padding:13px;
+margin:7px 0 12px;
+border:1px solid #D9DFE5;
 border-radius:12px;
-margin:8px 0;
-font-size:16px;
+font:inherit;
+}
+label{font-weight:bold}
+.splash{
+position:fixed;
+inset:0;
+z-index:100;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+background:linear-gradient(145deg,#C5F5EF,#FFE5A3,#FFB9AD);
+}
+.splash img{
+width:230px;
+max-width:85%;
+border-radius:35px;
+animation:appear .8s ease;
+}
+@keyframes appear{
+from{opacity:0;transform:scale(.85)}
+to{opacity:1;transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important}
+}
+body.dark{
+background:#202B3A;
+color:#F5F5F5;
+}
+body.dark header,
+body.dark nav,
+body.dark .panel{
+background:#303E50;
+}
+body.dark .hero,
+body.dark .tile{
+color:#34445B;
 }
 </style>
 </head>
 <body>
+
+<div class="splash" id="splash">
+<img src="file_00000000e71081f4a3e39c0747f3a6dd.png" alt="LUNIVA">
+<h2>Bienvenidos a LUNIVA</h2>
+<p>Juntos creamos recuerdos infinitos.</p>
+<button class="primary" onclick="document.getElementById('splash').style.display='none'">
+¡Comienza tu aventura!
+</button>
+</div>
+
 <header>
-<h1>LUNIVA <span style="color:#FFB74D">✦</span></h1>
-<button onclick="openSection('Configuración')">⚙️</button>
+<div class="brand">
+<img src="file_00000000e71081f4a3e39c0747f3a6dd.png" alt="">
+<h1>LUNIVA</h1>
+</div>
+<button style="background:none;font-size:25px" onclick="show('ajustes')" aria-label="Ajustes">⚙️</button>
 </header>
-<main id="app"></main>
+
+<main id="content"></main>
+
 <nav>
-<button onclick="home()"><span>🏠</span>Inicio</button>
-<button onclick="openSection('Descubre el mundo')"><span>🧭</span>Descubre</button>
-<button onclick="openSection('Mis planes')"><span>📅</span>Planes</button>
-<button onclick="openSection('Mis recuerdos')"><span>❤️</span>Recuerdos</button>
-<button onclick="openSection('Mi círculo')"><span>👨‍👩‍👧‍👦</span>Círculo</button>
+<button onclick="show('inicio')"><span>🏡</span>Inicio</button>
+<button onclick="show('descubre')"><span>🧭</span>Descubre</button>
+<button onclick="show('planes')"><span>📅</span>Planes</button>
+<button onclick="show('recuerdos')"><span>❤️</span>Recuerdos</button>
+<button onclick="show('circulo')"><span>👨‍👩‍👧‍👦</span>Círculo</button>
 </nav>
+
 <script>
-const app=document.getElementById('app');
-const sections=[
-['🧭','Descubre el mundo','aqua'],
-['🥾','Rutas y naturaleza','green'],
-['📅','Mis planes','sky'],
-['🐷','Mi hucha','coral'],
-['✨','Mis sueños','sun'],
-['🕰️','Máquina del tiempo','coral'],
-['🎬','Mis películas','sky'],
-['📸','Nueva aventura','aqua'],
-['🌍','Nuestro mundo','green'],
-['❤️','Mi círculo','sun']
-];
-function home(){
-app.innerHTML=`
+const logo='file_00000000e71081f4a3e39c0747f3a6dd.png';
+const content=document.getElementById('content');
+
+function read(key,fallback){
+try{
+return JSON.parse(localStorage.getItem('luniva_'+key))??fallback;
+}catch(e){return fallback}
+}
+
+function save(key,value){
+try{
+localStorage.setItem('luniva_'+key,JSON.stringify(value));
+return true;
+}catch(e){
+alert('No se han podido guardar los datos.');
+return false;
+}
+}
+
+function safe(value){
+const el=document.createElement('div');
+el.textContent=String(value);
+return el.innerHTML;
+}
+
+const sections={
+descubre:['🧭','Descubre el mundo','Lugares que sueñas conocer.','#C5F5EF'],
+rutas:['🥾','Rutas y naturaleza','Senderos, paseos y aventuras al aire libre.','#D6EED5'],
+planes:['📅','Mis planes','Organiza tus próximas aventuras.','#D6E8FF'],
+hucha:['🐷','Mi hucha','Ahorra para vivir nuevas experiencias.','#FFD9D1'],
+recuerdos:['❤️','Mis recuerdos','Guarda los momentos que nunca quieres olvidar.','#FFD9E5'],
+mundo:['🌍','Nuestro mundo','Registra los lugares que has visitado.','#C5F5EF'],
+tiempo:['⏳','Máquina del tiempo','Vuelve a disfrutar de tus recuerdos.','#E8DEFF'],
+peliculas:['🎬','Mis películas','Ideas para tus películas de recuerdos.','#FFE5A3'],
+suenos:['✨','Nuestros sueños','Todo lo que queremos vivir juntos.','#FFE5A3'],
+circulo:['👨‍👩‍👧‍👦','Mi círculo','Las personas con quienes compartes aventuras.','#D6E8FF']
+};
+
+function tile(key){
+const s=sections[key];
+return `<button class="tile" style="background:${s[3]}" onclick="show('${key}')"><span class="emoji">${s[0]}</span>${s[1]}</button>`;
+}
+
+function show(page){
+window.scrollTo(0,0);
+
+if(page==='inicio'){
+content.innerHTML=`
 <div class="hero">
-<div style="font-size:65px;color:#FF776D">∞</div>
+<img class="logo" src="${logo}" alt="LUNIVA">
 <h2>¡Hoy toca vivir! ☀️</h2>
 <p>Juntos creamos recuerdos infinitos.</p>
-<p>Sueña · Descubre · Planifica<br>Ahorra · Vive · Recuerda</p>
+<p>Sueña · Descubre · Planifica<br> Ahorra · Vive · Recuerda</p>
 </div>
-<div class="grid"></div>`;
-const grid=app.querySelector('.grid');
-sections.forEach(([icon,name,color])=>{
-const b=document.createElement('button');
-b.className='tile '+color;
-const s=document.createElement('span');
-s.textContent=icon;
-b.append(s,document.createTextNode(name));
-b.onclick=()=>openSection(name);
-grid.appendChild(b);
-});
+<button class="primary" onclick="show('recuerdos')">＋ Crear una aventura</button>
+<div class="grid">
+${Object.keys(sections).map(tile).join('')}
+</div>`;
+return;
 }
-function openSection(name){
-app.innerHTML='';
-const back=document.createElement('button');
-back.textContent='← Volver al inicio';
-back.className='primary';
-back.onclick=home;
-app.appendChild(back);
-const title=document.createElement('h2');
-title.textContent=name;
-app.appendChild(title);
-const panel=document.createElement('div');
-panel.className='panel';
-app.appendChild(panel);
-if(name==='Mis sueños'||name==='Mis planes'||name==='Nueva aventura'||name==='Mis recuerdos'){
-const input=document.createElement('input');
-input.placeholder='Escribe el nombre de tu experiencia';
-panel.appendChild(input);
-const list=document.createElement('div');
-const key='luniva:'+name;
-let items=[];
-try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-function draw(){
-list.replaceChildren();
-items.forEach((item,i)=>{
-const row=document.createElement('div');
-row.className='panel';
-row.textContent=item+' ';
-const del=document.createElement('button');
-del.textContent='Eliminar';
-del.onclick=()=>{
-items.splice(i,1);
-save();
-};
-row.appendChild(del);
-list.appendChild(row);
-});
+
+if(page==='ajustes'){
+content.innerHTML=`
+<h2>⚙️ Ajustes</h2>
+<div class="panel">
+<label>Mi nombre</label>
+<input id="name" placeholder="Tu nombre">
+<button class="primary" onclick="if(save('name',document.getElementById('name').value))alert('Nombre guardado')">Guardar perfil</button>
+</div>
+<div class="panel">
+<h3>🎨 Personalización</h3>
+<button class="primary" onclick="toggleTheme()">Cambiar modo claro / oscuro</button>
+</div>
+<div class="panel">
+<h3>🔒 Privacidad y seguridad</h3>
+<p>Esta versión guarda tus anotaciones en este navegador. Todavía no dispone de cuentas privadas ni sincronización.</p>
+</div>
+<div class="panel">
+<h3>📦 Mis datos</h3>
+<button class="primary" onclick="exportData()">Exportar mis anotaciones</button>
+</div>
+<div class="panel">
+<h3>💛 Acerca de LUNIVA</h3>
+<p>Versión 1.1 · Juntos creamos recuerdos infinitos.</p>
+</div>`;
+document.getElementById('name').value=read('name','');
+return;
 }
-function save(){
-try{localStorage.setItem(key,JSON.stringify(items))}
-catch(e){alert('No se pudo guardar en este navegador')}
-draw();
+
+const s=sections[page];
+if(!s)return;
+
+if(page==='hucha'){
+const goal=read('goal',0);
+const amount=read('amount',0);
+const percent=goal>0?Math.min(100,Math.round(amount/goal*100)):0;
+content.innerHTML=`
+<h2>🐷 Mi hucha</h2>
+<p>Ahorra para tu próxima aventura.</p>
+<div class="panel">
+<h2>${amount.toFixed(2)} €</h2>
+<p>Objetivo: ${goal.toFixed(2)} €</p>
+<progress style="width:100%" value="${percent}" max="100"></progress>
+<p>${percent}% conseguido</p>
+<label>Objetivo de ahorro (€)</label>
+<input id="goal" type="number" min="0" value="${goal}">
+<label>Total ahorrado (€)</label>
+<input id="amount" type="number" min="0" value="${amount}">
+<button class="primary" onclick="saveHucha()">Guardar ahorro</button>
+</div>`;
+return;
 }
-const add=document.createElement('button');
-add.className='primary';
-add.textContent='Guardar';
-add.onclick=()=>{
-if(input.value.trim()){
-items.push(input.value.trim());
-save();
-input.value='';
+
+const items=read(page,[]);
+content.innerHTML=`
+<h2>${s[0]} ${s[1]}</h2>
+<p>${s[2]}</p>
+<div class="panel">
+<label>${page==='circulo'?'Nombre de la persona':'Nombre o título'}</label>
+<input id="entry" placeholder="Escribe aquí...">
+${page==='rutas'?`
+<label>Distancia (km)</label>
+<input id="distance" type="number" min="0" step="0.1">
+<label>Dificultad</label>
+<select id="difficulty"><option>Fácil</option><option>Moderada</option><option>Difícil</option></select>`:''}
+<label>Notas</label>
+<textarea id="notes" placeholder="Añade detalles..."></textarea>
+<button class="primary" onclick="addEntry('${page}')">＋ Guardar</button>
+</div>
+${items.length?items.map((item,i)=>`
+<div class="panel">
+<strong>${safe(item.title)}</strong>
+<p>${safe(item.notes)}</p>
+<small>${safe(item.date)}</small>
+<button style="float:right;background:none" onclick="removeEntry('${page}',${i})" aria-label="Eliminar">🗑️</button>
+</div>`).join(''):'<p>Todavía no hay anotaciones.</p>'}
+<button class="primary" onclick="show('inicio')">Volver al inicio</button>`;
 }
-};
-panel.append(add,list);
-draw();
-}else if(name==='Mi hucha'){
-panel.innerHTML=`
-<label>Presupuesto total (€)</label>
-<input id="total" type="number" min="0">
-<label>Dinero ahorrado (€)</label>
-<input id="saved" type="number" min="0">
-<label>Meses disponibles</label>
-<input id="months" type="number" min="1" value="3">
-<button class="primary" onclick="calculate()">Calcular ahorro</button>
-<p id="result"></p>`;
-}else{
-panel.textContent='Estamos preparando esta sección para nuestra próxima versión de LUNIVA.';
+
+function addEntry(page){
+const title=document.getElementById('entry').value.trim();
+let notes=document.getElementById('notes').value;
+if(!title){alert('Escribe un nombre o título');return}
+if(page==='rutas'){
+const distance=document.getElementById('distance').value;
+const difficulty=document.getElementById('difficulty').value;
+notes=(distance?distance+' km · ':'')+difficulty+' · '+notes;
 }
+const items=read(page,[]);
+items.unshift({title,notes,date:new Date().toLocaleDateString('es-ES')});
+if(save(page,items))show(page);
 }
-function calculate(){
-const t=Math.max(0,Number(document.getElementById('total').value)||0);
-const s=Math.max(0,Number(document.getElementById('saved').value)||0);
-const m=Math.max(1,Number(document.getElementById('months').value)||1);
-const left=Math.max(0,t-s);
-document.getElementById('result').textContent=
-'Te faltan '+left.toFixed(2)+' €. Ahorro mensual: '+(left/m).toFixed(2)+' €.';
+
+function removeEntry(page,index){
+if(!confirm('¿Eliminar esta anotación?'))return;
+const items=read(page,[]);
+items.splice(index,1);
+if(save(page,items))show(page);
 }
-home();
+
+function saveHucha(){
+const goal=Math.max(0,Number(document.getElementById('goal').value)||0);
+const amount=Math.max(0,Number(document.getElementById('amount').value)||0);
+if(save('goal',goal)&&save('amount',amount))show('hucha');
+}
+
+function toggleTheme(){
+document.body.classList.toggle('dark');
+save('dark',document.body.classList.contains('dark'));
+}
+
+function exportData(){
+const data={};
+Object.keys(sections).forEach(key=>data[key]=read(key,[]));
+data.ahorro=read('amount',0);
+data.objetivo=read('goal',0);
+data.nombre=read('name','');
+const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+const a=document.createElement('a');
+a.href=url;
+a.download='luniva-recuerdos.json';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+if(read('dark',false))document.body.classList.add('dark');
+show('inicio');
 </script>
 </body>
   </html>
